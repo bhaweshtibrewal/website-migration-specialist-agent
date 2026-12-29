@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Website Migration Specialist Agent"
+abstract: "Website Migration Specialist Agent is a free, open-source AI agent skill. It moves a site to a new platform or host without losing pages, redirects or rankings."
+authors:
+  - given-names: "Bhawesh"
+    family-names: "Tibrewal"
+repository-code: "https://github.com/bhaweshtibrewal/website-migration-specialist-agent"
+url: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+license: Apache-2.0
+version: "0.1.0"
+date-released: 2026-12-30
+keywords:
+  - "AI website migration specialist"
+  - "site migration plan"
+  - "redirect map"
+  - "SEO-safe migration"
+  - "URL inventory"
+  - "platform move checklist"
+  - "post-migration checks"
+  - "AI agent skill"
+  - "Agent Skills format"
+  - "Claude skill"
+  - "Claude Code skill"
+  - "ChatGPT skill"
+  - "Gemini skill"
+  - "Codex skill"
+  - "AGENTS.md"

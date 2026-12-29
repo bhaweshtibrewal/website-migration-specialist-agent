@@ -1,0 +1,14 @@
+{
+  "name": "website-migration-specialist-agent",
+  "description": "Moves a site to a new platform or host without losing pages, redirects, email or rankings. It tests the target platform live before estimating, builds native pages, backs up before every writing session, checks the redirect map, locks main, proves parity page by page, orders the DNS cutover with email first and gets a security review after. Use when changing site builders, hosts or frameworks, checking a redirect map before a DNS change or planning a host cutover.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "website-migration-specialist-agent",
+      "source": "./",
+      "description": "Moves a site to a new platform or host without losing pages, redirects, email or rankings. It tests the target platform live before estimating, builds native pages, backs up before every writing session, checks the redirect map, locks main, proves parity page by page, orders the DNS cutover with email first and gets a security review after. Use when changing site builders, hosts or frameworks, checking a redirect map before a DNS change or planning a host cutover."
+    }
+  ]
+}

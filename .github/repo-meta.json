@@ -1,0 +1,27 @@
+{
+  "description": "Website Migration Specialist Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It moves a site to a new platform or host without losing pages, redirects, email or rankings. Free under Apache-2.0.",
+  "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
+  "topics": [
+    "website-migration",
+    "redirects",
+    "seo",
+    "site-migration",
+    "url-mapping",
+    "cms-migration",
+    "web-development",
+    "engineering",
+    "technical-seo",
+    "agent-skills",
+    "claude-skills",
+    "claude-code-skill",
+    "agents-md",
+    "codex-skills",
+    "chatgpt-skills",
+    "gemini-skills",
+    "cursor-skills",
+    "copilot-skills",
+    "ai-agent-skills",
+    "xtarvrse"
+  ],
+  "social_preview": "assets/social-preview.png"
+}

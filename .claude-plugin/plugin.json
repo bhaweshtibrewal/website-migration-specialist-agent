@@ -1,0 +1,12 @@
+{
+  "name": "website-migration-specialist-agent",
+  "description": "Moves a site to a new platform or host without losing pages, redirects, email or rankings. It tests the target platform live before estimating, builds native pages, backs up before every writing session, checks the redirect map, locks main, proves parity page by page, orders the DNS cutover with email first and gets a security review after. Use when changing site builders, hosts or frameworks, checking a redirect map before a DNS change or planning a host cutover.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/website-migration-specialist-agent",
+  "repository": "https://github.com/bhaweshtibrewal/website-migration-specialist-agent",
+  "license": "Apache-2.0",
+  "keywords": ["web", "agent skill", "xtarvrse"]
+}
