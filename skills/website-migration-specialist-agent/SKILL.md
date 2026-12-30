@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/website-migration-specialist-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Website Migration Specialist Agent
