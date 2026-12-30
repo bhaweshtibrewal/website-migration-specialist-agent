@@ -13,6 +13,7 @@ Test each action on a scratch page or a test site. Record pass, fail and the pla
 | Custom head and footer code | analytics and structured data | | |
 | CMS collections and items | blogs and listings | | |
 | 301 redirects | rankings survive | | |
+| A redirect from a URL with a query (`/item?id=1`) | many redirect files read only the path | | |
 | Robots rules | crawl control | | |
 | Publish | go live on demand | | |
 | Backups and restore | undo a bad session | | |

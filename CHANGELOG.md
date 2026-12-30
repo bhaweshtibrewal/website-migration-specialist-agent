@@ -2,6 +2,12 @@
 
 All notable changes to Website Migration Specialist Agent are listed here. Versions follow semantic versioning.
 
+## v0.4.1
+
+- `redirect_map.py` keeps query strings. `/item?id=1` and `/item?id=2` are two old pages, not a duplicate. Tracking parts such as `utm_source` are still dropped.
+- An old `/?p=12` with no rule is now reported, because the new home page does not cover it. Many queries that fall under one path rule are reported too.
+- `--host` says what the new host can match: Netlify, Vercel, Apache and Nginx can match a query with the right rule, a Cloudflare `_redirects` file cannot. For any other host it asks you to test one first.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

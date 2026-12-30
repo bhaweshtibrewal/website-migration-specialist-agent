@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/website-migration-specialist-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Website Migration Specialist Agent
@@ -98,7 +98,9 @@ it uses its defaults.
    who changed what and when.
 5. **Write the redirect map.** One row per old URL: old path, new path, reason. Run
    `python3 S/redirect_map.py map.csv --old-urls old.txt --new-urls new.txt`. It flags uncovered old URLs, chains,
-   loops, targets that do not exist and too many redirects to the home page.
+   loops, targets that do not exist and too many redirects to the home page. Query strings count: `/item?id=1` and
+   `/item?id=2` are two old pages and an old `/?p=12` is not covered by the new home page. Many redirect files ignore
+   queries, so add `--host` (netlify, vercel, apache, nginx, cloudflare or other) to see what the new host can match.
 6. **QA page by page.** Use `references/qa-doc.md`. One section per page: a screenshot with the issue boxed, the
    issue, the fix and why. Order: content first, then design, then technical. Leave out the author's own choices.
 7. **Host cutover.** When the same site moves to a new host, follow `references/host-cutover.md`: lock main against

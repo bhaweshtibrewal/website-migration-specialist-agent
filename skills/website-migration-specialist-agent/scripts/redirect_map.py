@@ -5,24 +5,58 @@ map.csv columns: old, new (paths or full URLs). old.txt and new.txt: one URL or 
 Flags: old URLs with no redirect, chains, loops, targets missing from the new site, duplicate sources and too many
 redirects to the home page.
 
-Usage: redirect_map.py map.csv [--old-urls old.txt] [--new-urls new.txt] [--home-share 0.05]
+Query strings count: /item?id=1 and /item?id=2 are two old pages. The order of the parts does not matter and tracking
+parts (utm_*, gclid, fbclid, ref and the like) are dropped. A row with no query also covers its path with any query.
+Many redirect files ignore queries, so --host says what that host can match.
+
+Usage: redirect_map.py map.csv [--old-urls old.txt] [--new-urls new.txt] [--home-share 0.05] [--host netlify]
 """
 import argparse
 import csv
 import sys
 from urllib.parse import urlsplit
 
+TRACKING = {"gclid", "gbraid", "wbraid", "dclid", "fbclid", "msclkid", "yclid", "igshid", "mc_cid", "mc_eid", "_ga", "ref"}
+
+# What a host's redirects can match, from its own documentation (read 31 December 2026). False: the query is ignored.
+HOSTS = {
+    "netlify": (True, "put the query after the path in _redirects: /item id=1 /red 301. It matches only that exact set of parts"),
+    "vercel": (True, 'source reads only the path. Add "has": [{"type": "query", "key": "id", "value": "1"}] to the redirect'),
+    "apache": (True, "Redirect and RedirectMatch read only the path. Use mod_rewrite: RewriteCond %{QUERY_STRING} before the RewriteRule"),
+    "nginx": (True, "location reads only the path. Use a map on $request_uri or test $arg_id"),
+    "cloudflare": (False, "a _redirects file reads only the path. Use a Cloudflare Redirect Rule or code for these rows"),
+}
+
+
+def clean_query(q):
+    parts = [x for x in q.split("&") if x]
+    return "&".join(sorted(x for x in parts if (k := x.split("=")[0].lower()) not in TRACKING and not k.startswith("utm_")))
+
 
 def norm(u):
+    """Lower-case path with no last slash, plus the query with its own capitals."""
     u = (u or "").strip()
     if not u:
         return ""
     p = urlsplit(u)
-    path = p.path if (p.scheme or p.netloc) else u.split("?")[0].split("#")[0]
+    if p.scheme or p.netloc:
+        path, query = p.path, p.query
+    else:
+        path, _, query = u.split("#")[0].partition("?")
     path = "/" + path.lstrip("/")
     if len(path) > 1:
         path = path.rstrip("/")
-    return path.lower()
+    query = clean_query(query)
+    return path.lower() + ("?" + query if query else "")
+
+
+def path_of(u):
+    return u.split("?")[0]
+
+
+def target(mapping, u):
+    """Where u goes: its own row first, then the row for its path. None when no row covers it."""
+    return mapping.get(u) or mapping.get(path_of(u))
 
 
 def check(rows, old_urls=(), new_urls=(), home_share=0.05):
@@ -40,23 +74,31 @@ def check(rows, old_urls=(), new_urls=(), home_share=0.05):
         mapping[o] = n
     for o in mapping:
         seen, cur, hops = {o}, mapping[o], 0
-        while cur in mapping:
+        while target(mapping, cur):
             hops += 1
             if cur in seen:
                 issues.append(("loop", o))
                 break
             seen.add(cur)
-            cur = mapping[cur]
+            cur = target(mapping, cur)
         else:
             if hops:
                 issues.append(("chain", f"{o} -> {cur} in {hops + 1} hops"))
     olds = {norm(u) for u in old_urls if norm(u)}
     news = {norm(u) for u in new_urls if norm(u)}
+    for o in sorted(olds - news):
+        if not target(mapping, o):
+            issues.append(("no redirect", o))
+    merged = {}
     for o in sorted(olds - set(mapping) - news):
-        issues.append(("no redirect", o))
+        if "?" in o and path_of(o) in mapping:
+            merged.setdefault(path_of(o), []).append(o)
+    for path, group in merged.items():
+        if len(group) > 1:
+            issues.append(("queries merged", f"{len(group)} old URLs such as {group[0]} all go to {mapping[path]}"))
     if news:
         for o, n in sorted(mapping.items()):
-            if n not in news and n not in mapping:
+            if n not in news and path_of(n) not in news and not target(mapping, n):
                 issues.append(("missing target", f"{o} -> {n}"))
     home = sum(1 for n in mapping.values() if n == "/")
     if mapping and home / len(mapping) > home_share:
@@ -70,11 +112,24 @@ def final_map(rows):
     out = {}
     for o in mapping:
         cur, seen = mapping[o], {o}
-        while cur in mapping and cur not in seen:
+        while target(mapping, cur) and cur not in seen:
             seen.add(cur)
-            cur = mapping[cur]
+            cur = target(mapping, cur)
         out[o] = cur
     return out
+
+
+def query_note(rows, host=None):
+    """(is it an issue, text) about rows that need a query match, or (False, "") when no row does."""
+    n = sum("?" in norm(r.get("old")) for r in rows)
+    if not n:
+        return False, ""
+    need = "1 row needs" if n == 1 else f"{n} rows need"
+    if host in HOSTS:
+        can, how = HOSTS[host]
+        return not can, f"{need} a query match on {host}: {how}"
+    return False, (f"{need} a query match and many redirect files ignore queries. Test one on the new host first, "
+                   f"or name the host: --host {'|'.join(HOSTS)}")
 
 
 def read_lines(path):
@@ -133,14 +188,20 @@ def main(argv=None):
     ap.add_argument("--old-urls")
     ap.add_argument("--new-urls")
     ap.add_argument("--home-share", type=float, default=None, help="largest share of mapped URLs that may go to the home page (profile key redirect_home_share_max as a percent, default 0.05)")
+    ap.add_argument("--host", choices=[*HOSTS, "other"], help="new host, to check if its redirects can match a query string")
     ap.add_argument("--profile", default=".crew/profile.md", help="crew profile with project facts (default .crew/profile.md; a missing file is fine)")
     a = ap.parse_args(argv)
     a.home_share = _pick(a.home_share, load_profile(a.profile), "redirect_home_share_max", _share, 0.05)
     with open(a.map, newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     issues = check(rows, read_lines(a.old_urls), read_lines(a.new_urls), a.home_share)
+    blocked, note = query_note(rows, a.host)
+    if blocked:
+        issues.append(("host ignores query", note))
     for kind, detail in issues:
         print(f"{kind:<18} {detail}")
+    if note and not blocked:
+        print(f"note: {note}")
     print(f"{len(rows)} rows, {len(issues)} issue(s)")
     return 1 if issues else 0
 
