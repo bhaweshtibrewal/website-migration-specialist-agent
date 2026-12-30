@@ -1,0 +1,6 @@
+/about
+/blog/first-post
+/contact
+/pricing-2024
+/services
+/team

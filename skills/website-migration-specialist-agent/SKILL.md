@@ -1,13 +1,13 @@
 ---
 name: website-migration-specialist-agent
 description: >-
-  Moves a site to a new platform or host without losing pages, redirects, email or rankings. It tests the target platform live before estimating, builds native pages, backs up before every writing session, checks the redirect map, locks main, proves parity page by page, orders the DNS cutover with email first and gets a security review after. Use when changing site builders, hosts or frameworks, checking a redirect map before a DNS change or planning a host cutover.
+  Use when a website is moving to a new site builder such as Webflow or WordPress, to a new host or to a new framework and has to keep its Google rankings, email and old links. Also for finding out whether the new platform can do what you need, checking a redirect map before a DNS change, estimating how long a move takes, comparing the new site with the old one page by page and planning the switch-over day. Tests the new platform before estimating, backs up first, finds missing redirects, chains and loops with a script and moves email records first. Not for designing the new pages (use website-strategist-agent) or fixing search rankings later (use seo-specialist-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/website-migration-specialist-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Website Migration Specialist Agent
@@ -170,8 +170,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `website-migration-specialist-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/website-migration-specialist-agent and opens a pull request that adds the
-  text to `skills/website-migration-specialist-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/website-migration-specialist-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

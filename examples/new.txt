@@ -1,0 +1,7 @@
+/
+/about
+/articles/first-post
+/contact
+/people
+/pricing
+/what-we-do

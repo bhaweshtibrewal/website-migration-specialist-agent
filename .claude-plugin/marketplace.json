@@ -1,6 +1,6 @@
 {
   "name": "website-migration-specialist-agent",
-  "description": "Moves a site to a new platform or host without losing pages, redirects, email or rankings. It tests the target platform live before estimating, builds native pages, backs up before every writing session, checks the redirect map, locks main, proves parity page by page, orders the DNS cutover with email first and gets a security review after. Use when changing site builders, hosts or frameworks, checking a redirect map before a DNS change or planning a host cutover.",
+  "description": "Use when a website is moving to a new site builder such as Webflow or WordPress, to a new host or to a new framework and has to keep its Google rankings, email and old links. Also for finding out whether the new platform can do what you need, checking a redirect map before a DNS change, estimating how long a move takes, comparing the new site with the old one page by page and planning the switch-over day. Tests the new platform before estimating, backs up first, finds missing redirects, chains and loops with a script and moves email records first. Not for designing the new pages (use website-strategist-agent) or fixing search rankings later (use seo-specialist-agent).",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
@@ -8,7 +8,7 @@
     {
       "name": "website-migration-specialist-agent",
       "source": "./",
-      "description": "Moves a site to a new platform or host without losing pages, redirects, email or rankings. It tests the target platform live before estimating, builds native pages, backs up before every writing session, checks the redirect map, locks main, proves parity page by page, orders the DNS cutover with email first and gets a security review after. Use when changing site builders, hosts or frameworks, checking a redirect map before a DNS change or planning a host cutover."
+      "description": "Use when a website is moving to a new site builder such as Webflow or WordPress, to a new host or to a new framework and has to keep its Google rankings, email and old links. Also for finding out whether the new platform can do what you need, checking a redirect map before a DNS change, estimating how long a move takes, comparing the new site with the old one page by page and planning the switch-over day. Tests the new platform before estimating, backs up first, finds missing redirects, chains and loops with a script and moves email records first. Not for designing the new pages (use website-strategist-agent) or fixing search rankings later (use seo-specialist-agent)."
     }
   ]
 }
