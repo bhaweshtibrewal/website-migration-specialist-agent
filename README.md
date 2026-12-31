@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Website Migration Specialist Agent: Moves a site to a new platform or host without losing pages, redirects or rankings. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Website Migration Specialist Agent: The migration specialist that finds the broken redirect before you switch DNS. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Website Migration Specialist Agent: AI agent skill
