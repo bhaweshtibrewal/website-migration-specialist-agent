@@ -1,6 +1,6 @@
 # Website Migration Specialist Agent
 
-> Website Migration Specialist Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It moves a site to a new platform or host without losing pages, redirects, email or rankings. Free under Apache-2.0.
+> Website Migration Specialist Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. The migration specialist that finds the broken redirect before you switch DNS. Tests the new platform before estimating, backs up first, finds missing redirects, chains and loops with a script and moves email records first. Free under Apache-2.0.
 
 Website Migration Specialist Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/website-migration-specialist-agent. Apache-2.0. See NOTICE.
