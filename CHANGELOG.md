@@ -2,6 +2,12 @@
 
 All notable changes to Website Migration Specialist Agent are listed here. Versions follow semantic versioning.
 
+## v0.4.3
+
+- The page has a new title: "Website Migration Specialist: find the broken links before you move your website". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.4.2
 
 Fixes to `redirect_map.py`. **If your map holds full addresses, run it again with full addresses in `--new-urls`.**
