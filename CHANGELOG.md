@@ -2,6 +2,15 @@
 
 All notable changes to Website Migration Specialist Agent are listed here. Versions follow semantic versioning.
 
+## v0.4.2
+
+Fixes to `redirect_map.py`. **If your map holds full addresses, run it again with full addresses in `--new-urls`.**
+
+- Fixed: a redirect to another domain counted as a hit when the new site has a page with the same path. It is now the issue `other host`. With or without `www.` counts as the same. If the list holds only paths, the script says that it could not check the host.
+- Fixed: a map without rows, a list without URLs or a file that cannot be read is now exit code 2 with a line that says nothing was checked. An empty map was a pass.
+- Fixed: it did not say which checks were left out when `--old-urls` or `--new-urls` is not given. It does now.
+- Fixed: a map saved by Excel as CSV UTF-8 is read.
+
 ## v0.4.1
 
 - `redirect_map.py` keeps query strings. `/item?id=1` and `/item?id=2` are two old pages, not a duplicate. Tracking parts such as `utm_source` are still dropped.

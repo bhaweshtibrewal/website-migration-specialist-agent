@@ -151,4 +151,42 @@ def test_no_host_or_an_unknown_host_says_to_test_it():
 
 def test_a_map_with_no_query_prints_no_note():
     code, out = run("old,new\n/a,/b\n", "--host", "cloudflare")
-    assert code == 0 and out == "1 rows, 0 issue(s)\n"
+    assert code == 0 and out.endswith("\n1 rows, 0 issue(s)\n") and "query" not in out and "note" not in out
+
+
+def _said(tmp, table, *args, **lists):
+    import contextlib
+    import io
+    t = pathlib.Path(tmp)
+    (t / "map.csv").write_text(table, encoding="utf-8")
+    args = [str(t / "map.csv"), "--profile", str(t / "none"), *args]
+    for name, text in lists.items():
+        (t / name).write_text(text, encoding="utf-8")
+        args += ["--" + name.replace("_", "-"), str(t / name)]
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+        return R.main(args), out.getvalue()
+
+
+def test_a_target_on_another_host_is_an_issue():
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        table = "old,new\n/pricing-old,https://{}/pricing\n"
+        code, said = _said(tmp, table.format("parked.example"), new_urls="https://mysite.example/pricing\n")
+        assert code == 1 and "other host" in said and "https://parked.example/pricing" in said, said
+        for host in ("mysite.example", "www.mysite.example"):
+            assert _said(tmp, table.format(host), new_urls="https://mysite.example/pricing\n")[0] == 0
+        code, said = _said(tmp, table.format("parked.example"), new_urls="/pricing\n")
+        assert code == 0 and "not checked: if the targets are on your own host" in said, said
+
+
+def test_nothing_to_check_is_exit_2_and_a_list_not_given_is_named():
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        for table, lists in (("old,new\n", {}), ("", {}), ("old,new\n/a,/b\n", {"old_urls": "\n"})):
+            code, said = _said(tmp, table, **lists)
+            assert code == 2 and "nothing was checked" in said, said
+        code, said = _said(tmp, "\ufeffold,new\n/a,/b\n")
+        assert code == 0 and "Give --old-urls" in said and "Give --new-urls" in said, said
+        assert "not checked" not in _said(tmp, "old,new\n/a,/b\n", old_urls="/a\n", new_urls="/b\n")[1]
+        assert "\x1b" not in _said(tmp, "old,new\n/a\x1b[2J,/a\x1b[2J\n")[1]
