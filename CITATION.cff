@@ -9,8 +9,8 @@ authors:
 repository-code: "https://github.com/bhaweshtibrewal/website-migration-specialist-agent"
 url: "https://github.com/bhaweshtibrewal/ai-agents"
 license: Apache-2.0
-version: "0.4.3"
-date-released: 2027-01-01
+version: "0.4.4"
+date-released: 2027-01-02
 keywords:
   - "AI website migration specialist"
   - "site migration plan"
@@ -21,9 +21,4 @@ keywords:
   - "post-migration checks"
   - "AI agent skill"
   - "Agent Skills format"
-  - "Claude skill"
-  - "Claude Code skill"
-  - "ChatGPT skill"
-  - "Gemini skill"
-  - "Codex skill"
   - "AGENTS.md"
